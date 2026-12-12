@@ -487,6 +487,11 @@ ninja.data = [{
           description: "Program Committee appointments at two WACV 2027 workshops.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-11-24-wacv2027-program-committee/";
+            },},{id: "news-research-introducing-wamlink-for-autonomous-driving",
+          title: '[Research] Introducing WAMLink for Autonomous Driving',
+          description: "WAMLink, a recurrent world-action model for end-to-end autonomous driving.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-12-wamlink/";
             },},{id: "projects-interpretable-driver-attention-modeling",
           title: 'Interpretable Driver Attention Modeling',
           description: "Vision-language methods for modeling and interpreting driver attention",
