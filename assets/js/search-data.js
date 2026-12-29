@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "projects",
-          description: "Explore HiACE Lab research on autonomous driving, video understanding, human factors, and physical reasoning.",
+          description: "Explore HiACE Lab research on driving models, embodied AI, video understanding, and human factors.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -499,32 +499,32 @@ ninja.data = [{
               window.location.href = "/news/2026-12-29-physlimits/";
             },},{id: "projects-core",
           title: 'CoRE',
-          description: "Which moments and vehicles in a driving video make people feel unsafe?",
+          description: "What makes a moment in a driving video feel risky?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/core/";
             },},{id: "projects-fsdam",
           title: 'FSDAM',
-          description: "Where will a driver look next, and what makes their attention shift?",
+          description: "Where do drivers look, and why does their gaze shift?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fsdam/";
             },},{id: "projects-icr-drive",
           title: 'ICR-Drive',
-          description: "Does a self-driving car follow the same route when you rephrase its instructions?",
+          description: "Can rewording a direction change how a car drives?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/icrdrive/";
             },},{id: "projects-physlimits",
           title: 'PhysLimits',
-          description: "Can an AI agent fix a plan that stops working when the controls change?",
+          description: "Can an agent adapt its plan when the controls change?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/physlimits/";
             },},{id: "projects-driver-risk-perception",
           title: 'Driver risk perception',
-          description: "How does a driver’s sense of risk change when traffic builds up or clears?",
+          description: "How does traffic density affect perceived risk?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/riskperception/";
             },},{id: "projects-wamlink",
           title: 'WAMLink',
-          description: "WAMLink predicts how traffic will move. The teal line shows the path it plans for the car.",
+          description: "The teal line shows the route WAMLink plans as it predicts traffic.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/wamlink/";
             },},{id: "projects-when2talk",
