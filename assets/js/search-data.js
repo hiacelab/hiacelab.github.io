@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "projects",
-          description: "research projects from the HiACE Lab",
+          description: "Explore HiACE Lab research on autonomous driving, video understanding, human factors, and physical reasoning.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -497,21 +497,41 @@ ninja.data = [{
           description: "PhysLimits, a benchmark for evaluating how AI agents adapt their plans when physical control limits change.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-29-physlimits/";
-            },},{id: "projects-interpretable-driver-attention-modeling",
-          title: 'Interpretable Driver Attention Modeling',
-          description: "Vision-language methods for modeling and interpreting driver attention",
+            },},{id: "projects-core",
+          title: 'CoRE',
+          description: "Which moments and vehicles in a driving video make people feel unsafe?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/core/";
+            },},{id: "projects-fsdam",
+          title: 'FSDAM',
+          description: "Where will a driver look next, and what makes their attention shift?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fsdam/";
-            },},{id: "projects-vision-language-action-driving",
-          title: 'Vision-Language-Action Driving',
-          description: "Vision-language-action models for autonomous driving",
+            },},{id: "projects-icr-drive",
+          title: 'ICR-Drive',
+          description: "Does a self-driving car follow the same route when you rephrase its instructions?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/icrdrive/";
-            },},{id: "projects-human-risk-perception-in-driving",
-          title: 'Human Risk Perception in Driving',
-          description: "Understanding and modeling how humans perceive risk in dynamic driving environments",
+            },},{id: "projects-physlimits",
+          title: 'PhysLimits',
+          description: "Can an AI agent fix a plan that stops working when the controls change?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/physlimits/";
+            },},{id: "projects-driver-risk-perception",
+          title: 'Driver risk perception',
+          description: "How does a driver’s sense of risk change when traffic builds up or clears?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/riskperception/";
+            },},{id: "projects-wamlink",
+          title: 'WAMLink',
+          description: "WAMLink predicts how traffic will move. The teal line shows the path it plans for the car.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/wamlink/";
+            },},{id: "projects-when2talk",
+          title: 'When2Talk',
+          description: "When should an in-car assistant speak, wait, or stay silent?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/when2talk/";
             },},{id: "teachings-data-science-fundamentals",
           title: 'Data Science Fundamentals',
           description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
