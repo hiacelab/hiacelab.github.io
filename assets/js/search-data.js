@@ -517,9 +517,9 @@ ninja.data = [{
           description: "Can an agent adapt its plan when the controls change?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/physlimits/";
-            },},{id: "projects-driver-risk-perception",
-          title: 'Driver risk perception',
-          description: "How does traffic density affect perceived risk?",
+            },},{id: "projects-asymmetric-shifts-in-risk-perception",
+          title: 'Asymmetric Shifts in Risk Perception',
+          description: "Peihang Li and Nade Liang · HFES 2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/riskperception/";
             },},{id: "projects-wamlink",
