@@ -1,6 +1,6 @@
-Kaiser Hamid is a PhD student at Texas Tech University, where he is also pursuing an M.S. in Electrical and Computer Engineering. He received his undergraduate degree from the Bangladesh University of Engineering and Technology (BUET), where he developed a strong foundation in engineering and computational methods. His research focuses on computer vision and autonomous driving, with broader interests in multimodal learning and human-centered AI.
+Kaiser Hamid is a PhD student at Texas Tech University, where he is also pursuing an M.S. in Electrical and Computer Engineering. He received his undergraduate degree from the Bangladesh University of Engineering and Technology (BUET), where he developed a strong foundation in engineering and computational methods.
 
-His current work explores vision-language-action models, driver attention and risk modeling, interpretability, and robust evaluation of autonomous driving systems. He is particularly interested in developing autonomous systems that are not only high-performing, but also more reliable, understandable, and effective in complex real-world environments.
+His research focuses on video understanding, autonomous driving, and embodied AI, with particular interests in video large language models, vision-language-action models, and world-action models. He studies how AI agents interpret dynamic environments, anticipate physical outcomes, and adapt their actions to changing conditions. His work also explores driver attention, risk perception, and human-AI interaction in automated vehicles.
 
 Outside research, he enjoys driving, traveling, and exploring new places. These interests continue to shape his perspective on mobility and intelligent transportation.
 
