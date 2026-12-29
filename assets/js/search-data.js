@@ -492,6 +492,11 @@ ninja.data = [{
           description: "WAMLink, a recurrent world-action model for end-to-end autonomous driving.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-12-wamlink/";
+            },},{id: "news-research-introducing-physlimits-for-physical-reasoning-and-planning",
+          title: '[Research] Introducing PhysLimits for Physical Reasoning and Planning',
+          description: "PhysLimits, a benchmark for evaluating how AI agents adapt their plans when physical control limits change.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-29-physlimits/";
             },},{id: "projects-interpretable-driver-attention-modeling",
           title: 'Interpretable Driver Attention Modeling',
           description: "Vision-language methods for modeling and interpreting driver attention",
