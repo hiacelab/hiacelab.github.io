@@ -10,15 +10,15 @@ ninja.data = [{
       window.location.href = "/";
     },
   },{id: "nav-people",
-          title: "people",
-          description: "members of the HiACE Lab",
+          title: "People",
+          description: "Meet HiACE Lab researchers at Texas Tech University and explore their work in human factors and embodied AI.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/people/";
           },
         },{id: "nav-publications",
-          title: "publications",
-          description: "selected publications representing recent and foundational work from the HiACE Lab",
+          title: "Publications",
+          description: "Selected conference papers, journal articles, and preprints from HiACE Lab at Texas Tech University.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
@@ -38,8 +38,8 @@ ninja.data = [{
             window.location.href = "/news/";
           },
         },{id: "nav-gallery",
-          title: "gallery",
-          description: "moments from the HiACE Lab",
+          title: "Gallery",
+          description: "Photos from HiACE Lab conference presentations, Texas Tech Research Day, and life in the lab.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/gallery/";
