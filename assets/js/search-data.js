@@ -24,15 +24,15 @@ ninja.data = [{
             window.location.href = "/publications/";
           },
         },{id: "nav-projects",
-          title: "projects",
+          title: "Projects",
           description: "Explore HiACE Lab research on driving models, embodied AI, video understanding, and human factors.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
           },
         },{id: "nav-news",
-          title: "news",
-          description: "news and updates from the HiACE Lab",
+          title: "News",
+          description: "Research announcements, presentations, awards, and community news from HiACE Lab at Texas Tech University.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/news/";
@@ -412,88 +412,88 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/the_godfather/";
-            },},{id: "news-presentation-kaiser-hamid-presented-at-the-104th-trb-annual-meeting-2025",
-          title: '[Presentation] Kaiser Hamid Presented at the 104th TRB Annual Meeting 2025',
+            },},{id: "news-kaiser-hamid-presented-at-the-104th-trb-annual-meeting-2025",
+          title: 'Kaiser Hamid Presented at the 104th TRB Annual Meeting 2025',
           description: "Kaiser presented GLH-based travel behavior research at TRB 2025",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-12-kaiser-trb-2025-presented/";
-            },},{id: "news-presentation-kaiser-hamid-to-present-at-the-69th-hfes-international-annual-meeting",
-          title: '[Presentation] Kaiser Hamid to Present at the 69th HFES International Annual Meeting',
+            },},{id: "news-kaiser-hamid-to-present-at-the-69th-hfes-international-annual-meeting",
+          title: 'Kaiser Hamid to Present at the 69th HFES International Annual Meeting',
           description: "Upcoming HFES 2025 presentation by Kaiser Hamid",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-12-kaiser-to-present-at-hfes-2025/";
-            },},{id: "news-award-peihang-li-named-2025-lifesavers-traffic-safety-scholar",
-          title: '[Award] Peihang Li Named 2025 Lifesavers Traffic Safety Scholar',
+            },},{id: "news-peihang-li-named-2025-lifesavers-traffic-safety-scholar",
+          title: 'Peihang Li Named 2025 Lifesavers Traffic Safety Scholar',
           description: "Peihang selected as a 2025 Lifesavers Traffic Safety Scholar",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-12-peihang-lifesavers-scholar/";
-            },},{id: "news-award-peihang-li-receives-pptg-student-research-grant",
-          title: '[Award] Peihang Li Receives PPTG Student Research Grant',
+            },},{id: "news-peihang-li-receives-pptg-student-research-grant",
+          title: 'Peihang Li Receives PPTG Student Research Grant',
           description: "Peihang received the HFES PPTG Student Research Grant",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-12-peihang-pptg-grant/";
-            },},{id: "news-publication-peihang-li-to-present-at-the-69th-hfes-international-annual-meeting",
-          title: '[Publication] Peihang Li to Present at the 69th HFES International Annual Meeting',
+            },},{id: "news-peihang-li-to-present-at-the-69th-hfes-international-annual-meeting",
+          title: 'Peihang Li to Present at the 69th HFES International Annual Meeting',
           description: "Upcoming HFES 2025 presentation by Peihang Li",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-12-peihang-to-present-at-hfes-2025/";
-            },},{id: "news-award-kaiser-hamid-receives-hfes-actg-student-research-grant",
-          title: '[Award] Kaiser Hamid Receives HFES ACTG Student Research Grant',
+            },},{id: "news-kaiser-hamid-receives-hfes-actg-student-research-grant",
+          title: 'Kaiser Hamid Receives HFES ACTG Student Research Grant',
           description: "Kaiser received honorable mention for the HFES ACTG Student Research Grant",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-13-kaiser-hfes-actg-grant/";
-            },},{id: "news-spotlight-hiace-lab-presents-and-receives-recognition-at-hfes-2025",
-          title: '[Spotlight] HiACE Lab Presents and Receives Recognition at HFES 2025',
+            },},{id: "news-hiace-lab-presents-and-receives-recognition-at-hfes-2025",
+          title: 'HiACE Lab Presents and Receives Recognition at HFES 2025',
           description: "HiACE Lab activities and recognition at the 69th HFES Annual Meeting",
           section: "News",handler: () => {
               window.location.href = "/news/2025-10-27-hiace-lab-at-hfes-2025/";
-            },},{id: "news-presentation-kaiser-hamid-presents-at-the-105th-trb-annual-meeting-in-washington-d-c",
-          title: '[Presentation] Kaiser Hamid Presents at the 105th TRB Annual Meeting in Washington, D.C....',
+            },},{id: "news-kaiser-hamid-presents-at-the-105th-trb-annual-meeting-in-washington-d-c",
+          title: 'Kaiser Hamid Presents at the 105th TRB Annual Meeting in Washington, D.C.',
           description: "Kaiser presented driver attention research at TRB 2026",
           section: "News",handler: () => {
               window.location.href = "/news/2026-01-15-kaiser-at-105th-trb/";
-            },},{id: "news-spotlight-kaiser-amp-peihang-share-their-latest-work-in-engineering-research-day",
-          title: '[Spotlight] Kaiser &amp;amp; Peihang Share Their Latest Work in Engineering Research Day',
-          description: "HiACE Lab spotlight at Texas Tech Engineering Research Day",
+            },},{id: "news-kaiser-hamid-and-peihang-li-present-at-texas-tech-engineering-research-day",
+          title: 'Kaiser Hamid and Peihang Li Present at Texas Tech Engineering Research Day',
+          description: "HiACE Lab presentations at Texas Tech Engineering Research Day",
           section: "News",handler: () => {
               window.location.href = "/news/2026-02-10-engineering-research-day/";
-            },},{id: "news-publication-icr-drive-accepted-to-cvpr-2026-workshop",
-          title: '[Publication] ICR-Drive Accepted to CVPR 2026 Workshop',
+            },},{id: "news-icr-drive-accepted-to-cvpr-2026-workshop",
+          title: 'ICR-Drive Accepted to CVPR 2026 Workshop',
           description: "ICR-Drive accepted to CVPR 2026 Workshop on Deployment of Foundation Models for Embodied AI",
           section: "News",handler: () => {
               window.location.href = "/news/2026-03-23-icr-drive-accepted-to-cvpr-2026-workshop/";
-            },},{id: "news-publication-two-hiace-lab-papers-accepted-to-hfes-aspire-2026",
-          title: '[Publication] Two HiACE Lab Papers Accepted to HFES ASPIRE 2026',
+            },},{id: "news-two-hiace-lab-papers-accepted-to-hfes-aspire-2026",
+          title: 'Two HiACE Lab Papers Accepted to HFES ASPIRE 2026',
           description: "Two HiACE Lab lecture presentations accepted to HFES ASPIRE 2026",
           section: "News",handler: () => {
               window.location.href = "/news/2026-04-19-hfes-aspire-2026-acceptances/";
-            },},{id: "news-publication-fsdam-accepted-at-wacv-2027",
-          title: '[Publication] FSDAM Accepted at WACV 2027',
+            },},{id: "news-fsdam-accepted-at-wacv-2027",
+          title: 'FSDAM Accepted at WACV 2027',
           description: "FSDAM accepted at the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
           section: "News",handler: () => {
               window.location.href = "/news/2026-03-13-fsdam-preprint/";
-            },},{id: "news-preprint-core-weakly-supervised-coarse-to-fine-risk-evidence-learning-in-driving-videos",
-          title: '[Preprint] CoRE: Weakly Supervised Coarse-to-Fine Risk Evidence Learning in Driving Videos',
+            },},{id: "news-core-weakly-supervised-coarse-to-fine-risk-evidence-learning-in-driving-videos",
+          title: 'CoRE: Weakly Supervised Coarse-to-Fine Risk Evidence Learning in Driving Videos',
           description: "CoRE introduces weakly supervised coarse-to-fine risk evidence learning in driving videos",
           section: "News",handler: () => {
               window.location.href = "/news/2026-08-26-core-preprint/";
-            },},{id: "news-preprint-when2talk-when-should-a-proactive-in-car-agent-talk",
-          title: '[Preprint] When2Talk: When Should a Proactive In-Car Agent Talk?',
+            },},{id: "news-when2talk-when-should-a-proactive-in-car-agent-talk",
+          title: 'When2Talk: When Should a Proactive In-Car Agent Talk?',
           description: "When2Talk studies when proactive in-car agents should communicate with passengers during autonomous driving",
           section: "News",handler: () => {
               window.location.href = "/news/2026-09-11-when2talk-preprint/";
-            },},{id: "news-academic-service-kaiser-hamid-joins-two-wacv-2027-workshop-program-committees",
-          title: '[Academic Service] Kaiser Hamid Joins Two WACV 2027 Workshop Program Committees',
+            },},{id: "news-kaiser-hamid-joins-two-wacv-2027-workshop-program-committees",
+          title: 'Kaiser Hamid Joins Two WACV 2027 Workshop Program Committees',
           description: "Program Committee appointments at two WACV 2027 workshops.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-11-24-wacv2027-program-committee/";
-            },},{id: "news-research-introducing-wamlink-for-autonomous-driving",
-          title: '[Research] Introducing WAMLink for Autonomous Driving',
+            },},{id: "news-introducing-wamlink-for-autonomous-driving",
+          title: 'Introducing WAMLink for Autonomous Driving',
           description: "WAMLink, a recurrent world-action model for end-to-end autonomous driving.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-12-wamlink/";
-            },},{id: "news-research-introducing-physlimits-for-physical-reasoning-and-planning",
-          title: '[Research] Introducing PhysLimits for Physical Reasoning and Planning',
+            },},{id: "news-introducing-physlimits-for-physical-reasoning-and-planning",
+          title: 'Introducing PhysLimits for Physical Reasoning and Planning',
           description: "PhysLimits, a benchmark for evaluating how AI agents adapt their plans when physical control limits change.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-29-physlimits/";
