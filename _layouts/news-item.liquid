@@ -1,0 +1,58 @@
+---
+layout: lab
+---
+<article class="shell inner story">
+  <a href="{{ '/news/' | relative_url }}" class="more back-news">
+    <svg>
+      <use href="#arrow"/>
+    </svg>
+    All news</a
+  >
+  <header>
+    <div class="story-meta">
+      {% include news-topic.liquid item=page %}
+      <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="story-body">{{ content }}</div>
+  {% if page.project %}
+    {% assign path = '/projects/' | append: page.project | append: '/' %}
+    {% assign project = site.projects | where: 'url', path | first %}
+    {% if project %}
+      <a class="related-work" href="{{ project.url | relative_url }}">
+        <img alt="" src="{{ project.img | relative_url }}" loading="lazy">
+        <div>
+          <span>Related project</span><strong>{{ project.title | escape }}</strong>
+        </div>
+        <svg>
+          <use href="#arrow"/>
+        </svg>
+      </a>
+    {% endif %}
+  {% endif %}
+  <div class="adjacent">
+    {% if page.previous %}
+      <a class="older" href="{{ page.previous.url | relative_url }}">
+        <span>
+          <svg>
+            <use href="#arrow"/>
+          </svg>
+          Older</span
+        >
+        {{ page.previous.title | escape }}
+      </a>
+    {% endif %}
+    {% if page.next %}
+      <a class="newer" href="{{ page.next.url | relative_url }}">
+        <span
+          >Newer
+          <svg>
+            <use href="#arrow"/>
+          </svg>
+        </span>
+        {{ page.next.title | escape }}
+      </a>
+    {% endif %}
+  </div>
+</article>

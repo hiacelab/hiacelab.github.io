@@ -1,0 +1,96 @@
+{% assign item = include.item %}
+{% assign poster = item.img %}
+{% if item.youtube %}
+  {% assign media_url = 'https://www.youtube.com/watch?v=' | append: item.youtube %}
+{% elsif item.video %}
+  {% assign media_url = item.video | relative_url %}
+{% else %}
+  {% assign media_url = item.figure | relative_url %}
+  {% if include.detail %}{% assign poster = item.figure %}{% endif %}
+{% endif %}
+<div class="project-media{% if item.featured %} project-wide{% endif %}{% if item.img == item.figure %} project-chart{% endif %}">
+  {% if item.featured %}
+    <video
+      loop
+      muted
+      playsinline
+      preload="none"
+      poster="{{ poster | relative_url }}"
+      src="{{ media_url }}"
+      aria-label="{{ item.caption | escape }}"
+    ></video>
+    <button type="button" class="project-control preview-toggle" aria-label="Play {{ item.title }} preview" hidden>
+      <i class="fa-solid fa-play" aria-hidden="true"></i>
+    </button>
+  {% endif %}
+  <a
+    class="media-link"
+    href="{{ media_url }}"
+    data-title="{{ item.title | escape }}"
+    {% if item.mobile_video %}
+      data-mobile="{{ item.mobile_video | relative_url }}"
+    {% endif %}
+    data-caption="{{ item.caption | escape }}"
+    {% if item.youtube %}
+      data-youtube="{{ item.youtube }}"
+    {% endif %}
+    {% if item.figure %}
+      data-figure
+    {% endif %}
+  >
+    {% unless item.featured %}
+      {% if item.mobile_img and include.detail != true %}
+        <picture>
+          <source media="(max-width: 620px)" srcset="{{ item.mobile_img | relative_url }}">
+          <img src="{{ poster | relative_url }}" alt="" loading="lazy">
+        </picture>
+      {% else %}
+        <img
+          src="{{ poster | relative_url }}"
+          alt=""
+          {% unless include.detail %}
+            loading="lazy"
+          {% endunless %}
+        >
+      {% endif %}
+    {% endunless %}
+    <span class="project-control">
+      {% if item.figure %}
+        <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
+        {%- if item.img == item.figure -%}
+          <span>{{ item.figure_label | default: 'View figure' }}</span>
+        {%- else -%}
+          <span class="media-label">View figure</span>
+        {%- endif %}
+      {% elsif item.featured %}
+        <i class="fa-solid fa-expand" aria-hidden="true"></i><span class="sr-only">Expand video</span>
+      {% else %}
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+        {% if item.clips %}
+          <span>{{ item.clips.size | plus: 1 }} demos</span>
+        {% else %}
+          <span class="media-label">Play demo</span>
+        {% endif %}
+      {% endif %}
+      <span class="sr-only"> for {{ item.title }}</span>
+    </span>
+  </a>
+  {% if item.clips %}
+    <template>
+      <button type="button" data-src="{{ media_url }}" data-caption="{{ item.caption | escape }}">{{ item.clip_name }}</button>
+      {% for clip in item.clips %}
+        <button
+          type="button"
+          {% if clip.youtube %}
+            data-youtube="{{ clip.youtube }}"
+          {% else %}
+            data-src="{{ clip.video | relative_url }}"
+          {% endif %}
+          data-caption="{{ clip.caption | escape }}"
+        >
+          {{ clip.name }}
+        </button>
+      {% endfor %}
+    </template>
+  {% endif %}
+</div>

@@ -1,0 +1,74 @@
+---
+---
+{% assign type = 'journal' %}
+{% if entry.type == 'inproceedings' or entry.abbr == 'HFES' %}
+  {% assign type = 'conference' %}
+{% elsif entry.abbr == 'arXiv' %}
+  {% assign type = 'preprint' %}
+{% endif %}
+{% assign venue = entry.booktitle | default: entry.journal | default: 'Preprint' %}
+{% assign link = entry.url %}
+{% if entry.doi %}{% assign link = entry.doi | prepend: 'https://doi.org/' %}{% endif %}
+{% assign project = site.projects | where: 'paper', link | first %}
+<article class="paper" data-kind="{{ type }}" data-year="{{ entry.year }}" id="{{ entry.key }}">
+  <div class="venue">
+    <span class="badge" data-venue="{{ entry.abbr }}">{{ entry.abbr }}</span>
+    <span>{{ venue | split: ' (' | first | escape }}</span>
+  </div>
+  <h3>
+    {% if link -%}
+      <a href="{{ link | escape }}">{{ entry.title }}</a>
+    {%- else -%}
+      {{- entry.title -}}
+    {%- endif %}
+  </h3>
+  <p class="authors">
+    {%- for author in entry.author_array -%}
+      {% assign fullname = author.first | append: ' ' | append: author.last %}
+      {%- case fullname -%}
+        {% when 'Kaiser Hamid' -%}
+          <a href="{{ '/people/#kaiser-hamid' | relative_url }}">{{ fullname }}</a>
+        {%- when 'Peihang Li' -%}
+          <a href="{{ '/people/#peihang-li' | relative_url }}">{{ fullname }}</a>
+        {%- when 'Nade Liang' -%}
+          <a href="{{ '/people/#nade-liang' | relative_url }}">{{ fullname }}</a>
+        {%- else -%}
+          {{- fullname }}
+      {%- endcase -%}
+      {%- unless forloop.last -%}, {% endunless %}
+    {%- endfor -%}
+  </p>
+  <div class="paper-links">
+    {% if link -%}
+      <a href="{{ link | escape }}">
+        {%- if entry.doi %}DOI{% else %}Paper{% endif %}
+        <svg>
+          <use href="#out"/>
+        </svg>
+      </a>
+    {%- endif %}
+    {% if project and link -%}
+      <a href="{{ project.url | relative_url }}"
+        >Project
+        <svg>
+          <use href="#out"/>
+        </svg>
+      </a>
+    {%- endif %}
+    <button class="cite" aria-expanded="false" aria-controls="cite-{{ entry.key }}">
+      BibTeX
+      <svg viewBox="0 0 24 24">
+        <path d="m5 9 7 7 7-7"/>
+      </svg>
+    </button>
+  </div>
+  <div class="citation" hidden id="cite-{{ entry.key }}">
+    <button class="copy-cite">
+      <svg>
+        <use href="#copy"/>
+      </svg>
+      <span aria-live="polite">Copy</span>
+    </button>
+    <pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+<div class="project-links">
+  {% if include.item.website %}
+    <a href="{{ include.item.website }}">Project site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  {% endif %}
+  {% if include.item.paper %}
+    <a href="{{ include.item.paper }}">Paper <i aria-hidden="true" class="fa-solid fa-file-lines"></i></a>
+  {% endif %}
+  {% if include.item.code %}
+    <a href="{{ include.item.code }}">Code <i aria-hidden="true" class="fa-brands fa-github"></i></a>
+  {% endif %}
+  {% if include.detail and include.item.talk %}
+    <a href="{{ include.item.talk }}">WACV talk <i aria-hidden="true" class="fa-brands fa-youtube"></i></a>
+  {% endif %}
+</div>

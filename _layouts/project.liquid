@@ -1,0 +1,23 @@
+---
+layout: lab
+---
+<article class="shell inner lab-projects project-detail">
+  <a class="project-back more back-news" href="{{ '/projects/' | relative_url }}">
+    <svg>
+      <use href="#arrow"/>
+    </svg>
+    All projects</a
+  >
+  <header>
+    <span class="project-topic">{{ page.category }}</span>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    {% include project-links.liquid item=page detail=true %}
+  </header>
+  <figure>
+    {% include project-media.liquid item=page detail=true %}
+    <figcaption>{{ page.poster_caption | default: page.caption }}</figcaption>
+  </figure>
+  <div class="project-text">{{ content }}</div>
+</article>
+{% include project-viewer.liquid %}

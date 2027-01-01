@@ -1,0 +1,12 @@
+{%- assign label = include.item.topic | default: 'Research' -%}
+{%- case label -%}
+  {%- when 'Presentation', 'Event' -%}
+    {%- assign topic_group = 'events' -%}
+  {%- when 'Award' -%}
+    {%- assign topic_group = 'awards' -%}
+  {%- when 'Academic Service' -%}
+    {%- assign topic_group = 'service' -%}
+  {%- else -%}
+    {%- assign topic_group = 'research' -%}
+{%- endcase -%}
+<span class="story-topic" data-group="{{ topic_group }}">{{ label | escape }}</span>

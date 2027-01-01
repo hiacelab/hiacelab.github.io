@@ -1,0 +1,65 @@
+---
+layout: lab
+---
+<section class="shell inner gallery">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <div class="filters" role="group" aria-label="Photo category">
+      <button data-type="all" aria-pressed="true">All</button>
+      {% assign categories = page.photos | map: 'category' | uniq %}
+      {% for category in categories %}
+        <button data-type="{{ category | slugify }}" aria-pressed="false">{{ category }}</button>
+      {% endfor %}
+    </div>
+  </header>
+  <div class="photos">
+    {% for photo in page.photos %}
+      {% assign path = 'assets/img/gallery/' | append: photo.file %}
+      <a
+        class="shot {{ photo.shape }}"
+        href="{{ path | relative_url }}"
+        data-kind="{{ photo.category | slugify }}"
+        data-caption="{{ photo.caption | escape }}"
+        aria-label="{{ photo.event | escape }}"
+        aria-haspopup="dialog"
+      >
+        {% include figure.liquid path=path alt=photo.caption sizes="(max-width: 600px) 92vw, (max-width: 850px) 45vw, (max-width: 1300px) 46vw, 600px" %}
+        <span>
+          {{- photo.event }}
+          <svg>
+            <use href="#expand"/>
+          </svg>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+  <dialog class="viewer" aria-label="Gallery photo">
+    <div class="viewer-body">
+      <button class="dismiss" aria-label="Close photo" autofocus>
+        <svg>
+          <use href="#close"/>
+        </svg>
+      </button>
+      <img class="large-photo" alt="">
+      <div class="photo-bar">
+        <div class="photo-description" aria-live="polite">
+          <strong></strong>
+          <p></p>
+        </div>
+        <div class="photo-controls">
+          <button class="round previous" aria-label="Previous photo">
+            <svg>
+              <use href="#arrow"/>
+            </svg>
+          </button>
+          <span></span>
+          <button class="round next" aria-label="Next photo">
+            <svg>
+              <use href="#arrow"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,47 @@
+---
+layout: lab
+---
+{% assign projects = site.projects | sort: 'importance' %}
+{% assign categories = projects | map: 'category' | uniq %}
+<section class="shell inner lab-projects" aria-labelledby="projects-title">
+  <header class="project-header page-head">
+    <h1 id="projects-title">Projects</h1>
+    <div class="project-filters filters" role="group" aria-label="Filter projects by topic" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {% for category in categories %}
+        <button type="button" data-filter="{{ category | slugify }}" aria-pressed="false">{{ category }}</button>
+      {% endfor %}
+    </div>
+    <select class="project-picker" aria-label="Filter projects by topic" hidden>
+      <option value="all">All topics</option>
+      {% for category in categories %}
+        <option value="{{ category | slugify }}">{{ category }}</option>
+      {% endfor %}
+    </select>
+    <p class="sr-only" role="status"></p>
+  </header>
+
+  <div class="project-grid">
+    {% for project in projects %}
+      <article class="project-entry{% if project.featured %} project-feature{% endif %}" data-topic="{{ project.category | slugify }}">
+        {% include project-media.liquid item=project %}
+        <div class="project-info">
+          <div>
+            <span class="project-topic">{{ project.category }}</span>
+            <h2>
+              <a href="{{ project.url | relative_url }}">
+                {{- project.title }}
+                <svg>
+                  <use href="#out"/>
+                </svg>
+              </a>
+            </h2>
+          </div>
+          <p>{{ project.description }}</p>
+          {% include project-links.liquid item=project %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% include project-viewer.liquid %}

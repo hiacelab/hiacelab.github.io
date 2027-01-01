@@ -1,0 +1,117 @@
+---
+layout: lab
+---
+<section class="shell inner">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <a class="more" href="#join"
+      >Join the lab
+      <svg>
+        <use href="#arrow"/>
+      </svg>
+    </a>
+  </header>
+  <div class="team">
+    {% for profile in page.profiles %}
+      {% assign id = profile.content | remove: '.md' | replace: '_', '-' %}
+      {% capture bio %}{% include_relative {{ profile.content }} %}{% endcapture %}
+      {% assign bio_parts = bio | split: '**Links**' %}
+      <article class="{% if forloop.first %}director{% else %}member{% endif %}" id="{{ id }}">
+        <div class="portrait">
+          {% assign portrait = 'assets/img/' | append: profile.image %}
+          {% include figure.liquid path=portrait alt=profile.name sizes="(max-width: 700px) 45vw, 280px" %}
+        </div>
+        <div class="profile-info">
+          {% if forloop.first %}
+            <div class="eyebrow">Lab director</div>
+          {% endif %}
+          <h2>
+            <button class="person-name" aria-haspopup="dialog" aria-controls="bio-{{ id }}">
+              {{ profile.name }}
+              <svg>
+                <use href="#arrow"/>
+              </svg>
+            </button>
+          </h2>
+          <p class="role">
+            {{ profile.role -}}
+            {%- if profile.department %} · {{ profile.department }}{% endif -%}
+            {%- if profile.since %} · {{ profile.since }}{% endif %}
+          </p>
+          <p class="summary">{{ profile.summary }}</p>
+          <div class="profile-links">{{ bio_parts[1] | strip | markdownify }}</div>
+        </div>
+        <dialog class="bio" id="bio-{{ id }}" aria-labelledby="name-{{ id }}">
+          <div class="bio-content">
+            <button class="dismiss" aria-label="Close profile" autofocus>
+              <svg>
+                <use href="#close"/>
+              </svg>
+            </button>
+            <div class="bio-header">
+              <img loading="lazy" src="{{ portrait | relative_url }}" alt="">
+              <div>
+                <h2 id="name-{{ id }}">{{ profile.name }}</h2>
+                <p class="role">
+                  {{ profile.role -}}
+                  {%- if profile.since %} · {{ profile.since }} – Present{% endif %}
+                </p>
+              </div>
+            </div>
+            {{ bio_parts[0] | markdownify }}
+            <div class="profile-links">{{ bio_parts[1] | strip | markdownify }}</div>
+            {% if profile.author %}
+              <a class="more" href="{{ '/publications/' | relative_url }}?q={{ profile.author | url_encode }}"
+                >View publications
+                <svg>
+                  <use href="#arrow"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+        </dialog>
+      </article>
+      {% if forloop.first %}
+        <h2 class="team-label">Student researchers</h2>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+<section id="join" class="section join">
+  <div class="shell">
+    <h2>Want to join the lab?</h2>
+    <div class="join-options">
+      <div>
+        <h3>Texas Tech undergraduate and master’s students</h3>
+        <p>
+          Have a research idea you’d like to explore? Send us a proposal of <strong>up to one page</strong>. Include your degree program, relevant
+          experience, and weekly availability.
+        </p>
+        <ul>
+          <li>What question do you want to answer, and why does it matter?</li>
+          <li>What experiment or analysis would you try first?</li>
+          <li>What data or equipment would you need, and how would you judge the result?</li>
+        </ul>
+        <a class="more" href="mailto:{{ site.email }}?subject=HiACE%20research%20proposal">
+          {{- site.email }}
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </div>
+      <div>
+        <h3>Prospective Ph.D. students</h3>
+        <p>
+          Contact Dr. Nade Liang directly to ask about research fit and potential openings. Briefly describe your research interests and how they
+          connect to the lab’s work.
+        </p>
+        <a class="more" href="mailto:nade.liang@ttu.edu?subject=Prospective%20Ph.D.%20student"
+          >nade.liang@ttu.edu
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

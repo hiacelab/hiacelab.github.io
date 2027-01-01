@@ -1,0 +1,188 @@
+---
+layout: lab
+---
+<section class="hero" aria-labelledby="headline" data-clip="WAMLink">
+  <div class="scene">
+    <video
+      poster="{{ '/assets/img/projects/wamlink.jpg' | relative_url }}"
+      src="{{ '/assets/video/projects/wamlink.mp4' | relative_url }}"
+      playsinline
+      muted
+      loop
+      aria-label="WAMLink overlays a planned path on a street scene."
+    ></video>
+  </div>
+  <div class="shell intro">
+    <div class="eyebrow">Texas Tech University</div>
+    <h1 id="headline"><span>Human-centered AI</span> <span>for autonomous driving</span></h1>
+    <p>{{ page.introduction }}</p>
+    <div class="action">
+      <a class="primary" href="#research"
+        >Explore research
+        <svg>
+          <use href="#arrow"/>
+        </svg>
+      </a>
+      <a class="more" href="{{ '/people/' | relative_url }}"
+        >Meet the team
+        <svg>
+          <use href="#out"/>
+        </svg>
+      </a>
+    </div>
+    <div class="demo">
+      <a class="credit" href="{{ '/projects/wamlink/' | relative_url }}"
+        >WAMLink
+        <svg>
+          <use href="#out"/>
+        </svg>
+      </a>
+      <button class="round" aria-label="Play WAMLink demo">
+        <svg class="play">
+          <use href="#play"/>
+        </svg>
+        <svg class="pause">
+          <use href="#pause"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="section shell" id="research">
+  <div class="row">
+    <h2>Featured research</h2>
+    <a class="more" href="{{ '/projects/' | relative_url }}"
+      >All projects
+      <svg>
+        <use href="#arrow"/>
+      </svg>
+    </a>
+  </div>
+  <div class="work">
+    <article class="project">
+      <div class="frame" data-clip="FSDAM">
+        <video src="{{ '/assets/video/projects/fsdam-preview.mp4' | relative_url }}" preload="none" loop muted playsinline aria-hidden="true"></video>
+        <img src="{{ '/assets/img/projects/fsdam.jpg' | relative_url }}" alt="A gaze heatmap highlights a car between two city buses.">
+        <button class="round" aria-label="Play FSDAM demo">
+          <svg class="play">
+            <use href="#play"/>
+          </svg>
+          <svg class="pause">
+            <use href="#pause"/>
+          </svg>
+        </button>
+      </div>
+      <h3>
+        <a href="{{ '/projects/fsdam/' | relative_url }}"
+          >FSDAM
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </h3>
+      <p>Where will a driver look next, and what draws their attention?</p>
+    </article>
+    <article class="project">
+      <div class="frame" data-clip="When2Talk">
+        <video
+          src="{{ '/assets/video/projects/when2talk-preview.mp4' | relative_url }}"
+          preload="none"
+          loop
+          muted
+          playsinline
+          aria-hidden="true"
+        ></video>
+        <img
+          src="{{ '/assets/img/projects/when2talk.jpg' | relative_url }}"
+          alt="A participant wears a virtual reality headset in the lab’s driving simulator."
+        >
+        <button class="round" aria-label="Play When2Talk demo">
+          <svg class="play">
+            <use href="#play"/>
+          </svg>
+          <svg class="pause">
+            <use href="#pause"/>
+          </svg>
+        </button>
+      </div>
+      <h3>
+        <a href="{{ '/projects/when2talk/' | relative_url }}"
+          >When2Talk
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </h3>
+      <p>When should an in-car assistant speak up, and when should it wait?</p>
+    </article>
+    <article class="project">
+      <div class="frame" data-clip="CoRE">
+        <video src="{{ '/assets/video/projects/core-preview.mp4' | relative_url }}" preload="none" loop muted playsinline aria-hidden="true"></video>
+        <img src="{{ '/assets/img/projects/core.jpg' | relative_url }}" alt="A truck passes alongside the driver’s window on a highway.">
+        <button class="round" aria-label="Play CoRE demo">
+          <svg class="play">
+            <use href="#play"/>
+          </svg>
+          <svg class="pause">
+            <use href="#pause"/>
+          </svg>
+        </button>
+      </div>
+      <h3>
+        <a href="{{ '/projects/core/' | relative_url }}"
+          >CoRE
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </h3>
+      <p>Which moment in a driving video feels risky, and what causes that risk?</p>
+    </article>
+  </div>
+</section>
+<section class="section about">
+  <div class="shell">
+    <img src="{{ '/assets/img/team_photo.JPG' | relative_url }}" loading="lazy" alt="The HiACE Lab team at Texas Tech University">
+    <div>
+      <h2>About HiACE Lab</h2>
+      {{ content }}
+      <div class="contact">
+        <a class="more" href="{{ '/people/' | relative_url }}"
+          >Our people
+          <svg>
+            <use href="#arrow"/>
+          </svg></a
+        ><a class="more" href="{{ '/people/' | relative_url }}#join"
+          >Want to join the lab?
+          <svg>
+            <use href="#arrow"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section shell news">
+  <div class="row">
+    <h2>Latest news</h2>
+    <a class="more" href="{{ '/news/' | relative_url }}"
+      >All news
+      <svg>
+        <use href="#arrow"/>
+      </svg>
+    </a>
+  </div>
+  <ul>
+    {% assign updates = site.news | sort: 'date' | reverse %}
+    {% for item in updates limit: page.announcements.limit %}
+      <li>
+        <a href="{{ item.url | relative_url }}"
+          ><time datetime="{{ item.date | date: '%F' }}">{{ item.date | date: '%b %d, %Y' }}</time><span>{{ item.title | escape }}</span>
+          <svg>
+            <use href="#out"/>
+          </svg>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
