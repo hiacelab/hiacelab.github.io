@@ -87,6 +87,49 @@ if (document.querySelector(".hero video")) {
     else if (auto && hero.getBoundingClientRect().bottom > 90) play(hero);
   });
 }
+// Only the homepage needs the illustration, and only during the first 14 days of January.
+const holidayHero = document.querySelector(".hero[data-new-year]");
+if (holidayHero) {
+  const lubbock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hourCycle: "h23",
+  });
+  let activeYear, removeGreeting, midnight;
+  function syncNewYear() {
+    clearTimeout(midnight);
+    if (document.hidden) return;
+    const now = new Date();
+    const { year, month, day, hour, minute, second } = Object.fromEntries(lubbock.formatToParts(now).map((part) => [part.type, Number(part.value)]));
+    // A tab left open over New Year's Eve should update without a reload.
+    const remaining = ((24 - hour) * 60 - minute) * 60 - second;
+    midnight = setTimeout(syncNewYear, remaining * 1000 - now.getMilliseconds());
+
+    const nextYear = month === 1 && day <= 14 ? year : null;
+    if (activeYear === nextYear) return;
+    removeGreeting?.();
+    removeGreeting = null;
+    activeYear = nextYear;
+    if (!nextYear) return;
+    import(holidayHero.dataset.newYear)
+      .then(({ showNewYear }) => {
+        if (activeYear === nextYear && !removeGreeting) removeGreeting = showNewYear(holidayHero, nextYear);
+      })
+      .catch((error) => {
+        activeYear = null;
+        console.warn("Could not load the New Year illustration", error);
+      });
+  }
+  document.addEventListener("visibilitychange", syncNewYear);
+  window.addEventListener("pageshow", syncNewYear);
+  syncNewYear();
+}
+
 // Use the same accessible controls for the bibliography and the gallery.
 function filters(container, onChange) {
   const buttons = container.querySelectorAll(".filters button");
