@@ -494,7 +494,7 @@ ninja.data = [{
               window.location.href = "/news/2026-12-12-wamlink/";
             },},{id: "news-introducing-physlimits-for-physical-reasoning-and-planning",
           title: 'Introducing PhysLimits for Physical Reasoning and Planning',
-          description: "PhysLimits, a benchmark for evaluating how AI agents adapt their plans when physical control limits change.",
+          description: "PhysLimits tests how models adapt a winning plan when the controls change.",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-29-physlimits/";
             },},{id: "projects-core",
@@ -514,7 +514,7 @@ ninja.data = [{
               window.location.href = "/projects/icrdrive/";
             },},{id: "projects-physlimits",
           title: 'PhysLimits',
-          description: "Can an agent adapt its plan when the controls change?",
+          description: "Can a model adapt a winning plan when the controls change?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/physlimits/";
             },},{id: "projects-asymmetric-shifts-in-risk-perception",
