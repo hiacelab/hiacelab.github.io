@@ -392,8 +392,8 @@ body:has(.lab-projects) {
 }
 
 @media (min-width: 621px) {
-  .project-viewer.portrait {
-    width: clamp(25rem, 52dvh + 2.5rem, 40rem);
+  .project-viewer.portrait-video {
+    width: clamp(25rem, 57dvh, 40rem);
   }
 
   .project-viewer.controls-below video {

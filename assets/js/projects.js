@@ -111,7 +111,7 @@
   // Keep playback controls clear of labels in the video.
   function setControls() {
     const video = stage.querySelector("video");
-    viewer.classList.toggle("portrait", !!video && video.videoHeight > video.videoWidth);
+    viewer.classList.toggle("portrait-video", !!video && video.videoHeight > video.videoWidth);
     playback.hidden = !video || !(handheld.matches || viewer.classList.contains("controls-below"));
     if (video) video.controls = playback.hidden || !!document.fullscreenElement;
   }
