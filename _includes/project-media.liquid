@@ -27,6 +27,9 @@
     class="media-link"
     href="{{ media_url }}"
     data-title="{{ item.title | escape }}"
+    {% if item.controls_below %}
+      data-controls-below
+    {% endif %}
     {% if item.mobile_video %}
       data-mobile="{{ item.mobile_video | relative_url }}"
     {% endif %}
@@ -77,7 +80,16 @@
   </a>
   {% if item.clips %}
     <template>
-      <button type="button" data-src="{{ media_url }}" data-caption="{{ item.caption | escape }}">{{ item.clip_name }}</button>
+      <button
+        type="button"
+        data-src="{{ media_url }}"
+        data-caption="{{ item.caption | escape }}"
+        {% if item.audio %}
+          data-audio
+        {% endif %}
+      >
+        {{ item.clip_name }}
+      </button>
       {% for clip in item.clips %}
         <button
           type="button"
@@ -85,6 +97,9 @@
             data-youtube="{{ clip.youtube }}"
           {% else %}
             data-src="{{ clip.video | relative_url }}"
+            {% if clip.mobile_video %}
+              data-mobile="{{ clip.mobile_video | relative_url }}"
+            {% endif %}
           {% endif %}
           data-caption="{{ clip.caption | escape }}"
         >

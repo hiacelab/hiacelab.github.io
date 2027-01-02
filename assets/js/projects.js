@@ -104,13 +104,15 @@
   const playback = viewer.querySelector(".viewer-playback");
   const play = playback.querySelector("button");
   const seek = playback.querySelector("input");
+  const sound = playback.querySelector(".viewer-sound");
   const expand = playback.querySelector(".viewer-expand");
   const handheld = window.matchMedia("(max-width: 620px), (pointer: coarse) and (max-height: 500px)");
 
-  // Keep controls below the diagrams instead of covering the data on small screens.
+  // Keep playback controls clear of labels in the video.
   function setControls() {
     const video = stage.querySelector("video");
-    playback.hidden = !video || !handheld.matches;
+    viewer.classList.toggle("portrait", !!video && video.videoHeight > video.videoWidth);
+    playback.hidden = !video || !(handheld.matches || viewer.classList.contains("controls-below"));
     if (video) video.controls = playback.hidden || !!document.fullscreenElement;
   }
 
@@ -118,7 +120,18 @@
     return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
   }
 
-  function connectVideo(video) {
+  function connectVideo(video, hasAudio) {
+    video.addEventListener("loadedmetadata", setControls);
+    sound.hidden = !hasAudio;
+    function syncSound() {
+      sound.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+      sound.querySelector("i").className = video.muted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high";
+    }
+    if (hasAudio) {
+      video.addEventListener("volumechange", syncSound);
+      syncSound();
+    }
+
     function sync() {
       if (video !== stage.firstElementChild) return;
       const duration = video.duration || 0;
@@ -145,6 +158,10 @@
   seek.addEventListener("input", () => {
     stage.querySelector("video").currentTime = seek.valueAsNumber;
   });
+  sound.addEventListener("click", () => {
+    const video = stage.querySelector("video");
+    video.muted = !video.muted;
+  });
   expand.addEventListener("click", () => {
     const video = stage.querySelector("video");
     if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
@@ -161,7 +178,7 @@
   }
   zoom.addEventListener("click", () => setZoom(!stage.classList.contains("enlarged")));
 
-  function showMedia({ src, youtube, caption, figure }, start = 0) {
+  function showMedia({ src, mobile, youtube, caption, figure, audio }, start = 0) {
     const title = viewer.querySelector("h2").textContent;
     viewer.querySelector("p").textContent = caption;
     watchLink.hidden = !youtube;
@@ -184,12 +201,12 @@
       media.setAttribute("aria-label", title + " demo");
       media.playsInline = true;
       media.muted = true;
-      media.src = src;
+      media.src = phone.matches && mobile ? mobile : src;
       if (start) media.currentTime = start;
     }
     stage.replaceChildren(media);
     setControls();
-    if (media.tagName === "VIDEO") connectVideo(media);
+    if (media.tagName === "VIDEO") connectVideo(media, audio !== undefined);
   }
 
   function chooseClip(button) {
@@ -204,6 +221,7 @@
       viewer.querySelector("h2").textContent = link.dataset.title;
       const options = link.parentElement.querySelector("template");
       clips.hidden = !options;
+      viewer.classList.toggle("controls-below", link.hasAttribute("data-controls-below"));
       viewer.showModal();
       updatePreview();
       if (options) {
@@ -211,8 +229,7 @@
         for (const button of clips.children) button.addEventListener("click", () => chooseClip(button));
         chooseClip(clips.firstElementChild);
       } else {
-        const src = phone.matches && link.dataset.mobile ? link.dataset.mobile : link.href;
-        showMedia({ ...link.dataset, src }, link.closest(".project-wide") ? preview.currentTime : 0);
+        showMedia({ ...link.dataset, src: link.href }, link.closest(".project-wide") ? preview.currentTime : 0);
       }
       viewer.scrollTop = 0;
     });

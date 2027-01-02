@@ -392,6 +392,18 @@ body:has(.lab-projects) {
 }
 
 @media (min-width: 621px) {
+  .project-viewer.portrait {
+    width: clamp(25rem, 52dvh + 2.5rem, 40rem);
+  }
+
+  .project-viewer.controls-below video {
+    max-height: clamp(10rem, 94dvh - 16rem, 65dvh);
+
+    &:fullscreen {
+      max-height: 100%;
+    }
+  }
+
   .project-grid.filtered .project-entry:not(.project-feature) {
     grid-column: 1 / -1;
     display: grid;
