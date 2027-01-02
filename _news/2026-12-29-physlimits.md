@@ -4,13 +4,15 @@ project: physlimits
 topic: Research
 title: "Introducing PhysLimits for Physical Reasoning and Planning"
 date: 2026-12-29 00:00:00-0600
-description: PhysLimits, a benchmark for evaluating how AI agents adapt their plans when physical control limits change.
+description: PhysLimits tests how models adapt a winning plan when the controls change.
 ---
 
-We are pleased to introduce **PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?**, a research project at HiACE Lab, Texas Tech University.
+A model frees a ball by removing two blocks half a second apart. Now it must wait a full second between removals. Can it still solve the puzzle?
 
-PhysLimits investigates whether AI agents can adapt previously successful plans when physical controls change. The benchmark comprises 2,092 test cases derived from 887 puzzles across five physics simulators, covering changes in motor power, action timing, object size, placement precision, and launch angles.
+In **PhysLimits**, we replay each model’s own winning plan under a new constraint. The scene and goal stay the same. We measure how often models keep a plan that still works and how often they find a new solution when it fails.
 
-Across six AI agents, we find that agents retain **99.4%** of successful solutions when their original plans remain valid, but find a new solution in only **15.8%** of cases requiring adaptation. These findings reveal a substantial gap between solving physical reasoning tasks and adapting plans to changing physical constraints.
+We evaluated six vision-language models on 887 puzzles and 2,092 puzzle–constraint pairs across five simulators. In the five complete runs, models kept **98.9%** of wins when the plan still worked and repaired **26.1%** of failed plans.
 
-[Project Page](https://kaiser-75.github.io/physlimits.github.io/)
+In a separate comparison on 485 failed replays, showing the replay outcome raised repair from **27.6% to 39.4%**. Models solved 57 more cases.
+
+[View the results and video demonstrations](https://kaiser-75.github.io/physlimits.github.io/)
